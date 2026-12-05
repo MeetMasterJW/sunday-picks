@@ -4,7 +4,7 @@ A family NFL pick 'em for five players. You pick the straight-up winner of each 
 
 - **Schedule and live scores** come from ESPN's public scoreboard feed, fetched by the page itself. During games it refreshes every minute; otherwise every 10 minutes.
 - **Picks, names and locks** are saved in Firebase Firestore, so every phone sees the same data live.
-- **Weeks end Monday night** (Eastern). From Week 12 a pick week is the NFL's own week: Wednesday-to-Saturday games count toward the Sunday after them. Weeks 6–11 skipped Thursday games, and Weeks 1–5 ran Sunday through the next Thursday. From Week 6, ties go to the Monday night total, then Sunday night's.
+- **Weeks end Monday night** (Eastern). From Week 12 a pick week is the NFL's own week: Wednesday-to-Saturday games count toward the Sunday after them. From Week 13, Thursday games are skipped unless they fall on Thanksgiving, Christmas or New Year's Day. Weeks 6–11 skipped Thursday games, and Weeks 1–5 ran Sunday through the next Thursday. From Week 6, ties go to the Monday night total, then Sunday night's.
 
 ## Set up
 
