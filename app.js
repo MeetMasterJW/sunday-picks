@@ -177,8 +177,10 @@ function render(){
   playRowMoves(rowsWere);
   nudgeSecondGuess();
 }
-// The week strip is rebuilt only when the schedule itself changes, so a flick keeps its place
-let stripKey='';
+// The week strip is rebuilt only when the schedule itself changes, so a flick keeps its place.
+// Live and "now" marks are updated in place, and the strip only scrolls when the chosen week
+// changes: re-centring on every live-score redraw moved it out from under a finger mid-swipe.
+let stripKey='',stripWeek=null;
 function paintStrip(w,now){
   const strip=$('#weekStrip');
   const live=new Set(),has=new Set();
@@ -187,20 +189,28 @@ function paintStrip(w,now){
     has.add(k);
     if(gs.some(g=>g.st==='in'))live.add(k);
   }
-  const key=[...has].join(',')+'|'+[...live].join(',')+'|'+now;
-  if(key!==stripKey){
+  const key=[...has].join(',');
+  const rebuilt=key!==stripKey;
+  if(rebuilt){
     stripKey=key;
     strip.innerHTML=Array.from({length:MAX_WEEK},(_,i)=>i+1).map(k=>{
       const label=ROUNDS[k]?ROUNDS[k].short:k;
-      const note=live.has(k)?'LIVE':k===now?'NOW':'';
-      return `<button type="button" role="tab" class="wkchip${live.has(k)?' live':''}" data-week="${k}" ${has.has(k)?'':'disabled'} aria-selected="false" aria-label="${esc(weekName(k))}${note?', '+note.toLowerCase():''}">${esc(String(label))}<small>${note||'&nbsp;'}</small></button>`;
+      return `<button type="button" role="tab" class="wkchip" data-week="${k}" ${has.has(k)?'':'disabled'} aria-selected="false">${esc(String(label))}<small>&nbsp;</small></button>`;
     }).join('');
   }
   strip.querySelectorAll('.wkchip').forEach((b)=>{
-    const on=+b.dataset.week===w;
-    b.setAttribute('aria-selected',String(on));
-    if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});
+    const k=+b.dataset.week,lv=live.has(k),note=lv?'LIVE':k===now?'NOW':'';
+    b.classList.toggle('live',lv);
+    const sm=b.querySelector('small'),text=note||'\u00a0';
+    if(sm&&sm.textContent!==text)sm.textContent=text;
+    b.setAttribute('aria-label',weekName(k)+(note?', '+note.toLowerCase():''));
+    b.setAttribute('aria-selected',String(k===w));
   });
+  if(rebuilt||w!==stripWeek){
+    stripWeek=w;
+    const b=strip.querySelector(`[data-week="${w}"]`);
+    if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});
+  }
 }
 function paint(){
   const w=S.week;
