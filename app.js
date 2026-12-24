@@ -46,9 +46,9 @@ const NO_THURSDAY_FROM=6;
 const NFL_WEEKS_FROM=12;
 function isThursday(g){return !g.tbd&&etParts.formatToParts(new Date(g.t)).find(x=>x.type==='weekday').value==='Thu'}
 // From Week 13, Thursday games are dropped again unless they fall on a holiday:
-// Thanksgiving (the fourth Thursday of November, so the 22nd to the 28th), Christmas or New Year's Day
+// Thanksgiving (the fourth Thursday of November, so the 22nd to the 28th), Christmas Eve, Christmas or New Year's Day
 const HOLIDAY_THURSDAYS_ONLY_FROM=13;
-function isHoliday(g){const d=etDate.format(new Date(g.t)).slice(5);return (d>='11-22'&&d<='11-28')||d==='12-25'||d==='01-01'}
+function isHoliday(g){const d=etDate.format(new Date(g.t)).slice(5);return (d>='11-22'&&d<='11-28')||d==='12-24'||d==='12-25'||d==='01-01'}
 // No Monday game (Week 18, most playoff rounds): the week's last game carries the first guess
 function tbGame(w){
   const gs=weekGames(w);if(!gs.length)return null;
@@ -1242,7 +1242,7 @@ function renderFamily(app){
   h+=`<section class="card"><p class="eyebrow">Big screen</p><p class="muted">Every game of the week, sized for the room. Open it on the TV or cast this tab.</p><div class="setrow"><a class="toggle" href="?tv" target="_blank" rel="noopener">Open TV mode</a></div></section>`;
   h+=alertsCard();
   if(S.parent)h+=`<section class="card"><p class="eyebrow">Parent controls</p><p class="muted">A parent is signed in on this device. <button type="button" class="linkbtn" id="parentSignOut">Sign out</button></p></section>`;
-  h+=`<details class="rules"><summary>How Sunday Picks works</summary><p class="muted">Tap your face at the top of the Picks tab, then tap the team you think will win each game. The first time, you’ll create a 4-digit PIN; after that the app asks for it before anyone picks as you, and hides your picks from everyone else until they lock. It stays signed in on that device for 10 minutes. It’s a family lock rather than a password, so someone determined could get past it; don’t reuse a PIN you use for anything else. Only a parent can change or reset one. You can change a pick until kickoff; then it locks and everyone’s picks show. Each week ends Monday night. Wednesday-to-Saturday games count toward the Sunday after them, like the NFL’s own weeks. Thursday games aren’t picked unless they fall on Thanksgiving, Christmas or New Year’s Day. Ties go to the closest guess at Monday night’s total points, then Sunday night’s. When a week ends, 1st place (most correct picks) gets 3 points, 2nd gets 2 and 3rd gets 1, and last place takes home the Wooden Spoon. After Week 18 the playoffs keep going round by round with their own standings.</p></details>`;
+  h+=`<details class="rules"><summary>How Sunday Picks works</summary><p class="muted">Tap your face at the top of the Picks tab, then tap the team you think will win each game. The first time, you’ll create a 4-digit PIN; after that the app asks for it before anyone picks as you, and hides your picks from everyone else until they lock. It stays signed in on that device for 10 minutes. It’s a family lock rather than a password, so someone determined could get past it; don’t reuse a PIN you use for anything else. Only a parent can change or reset one. You can change a pick until kickoff; then it locks and everyone’s picks show. Each week ends Monday night. Wednesday-to-Saturday games count toward the Sunday after them, like the NFL’s own weeks. Thursday games aren’t picked unless they fall on Thanksgiving, Christmas Eve, Christmas or New Year’s Day. Ties go to the closest guess at Monday night’s total points, then Sunday night’s. When a week ends, 1st place (most correct picks) gets 3 points, 2nd gets 2 and 3rd gets 1, and last place takes home the Wooden Spoon. After Week 18 the playoffs keep going round by round with their own standings.</p></details>`;
   app.innerHTML=h;
 }
 
